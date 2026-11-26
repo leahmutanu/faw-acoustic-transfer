@@ -1,6 +1,6 @@
 # Lab-to-field transfer of acoustic age classifiers for fall armyworm moths
 
-Code for the paper *Recording quality, not model choice, limits the transfer of laboratory-trained acoustic age classifiers to field traps: a case study of fall armyworm moths* (Mutanu et al., [year]).
+Code for the paper *Recording quality, not model choice, limits the transfer of laboratory-trained acoustic age classifiers to field traps: a case study of fall armyworm moths* (Mutanu et al., submitted).
 
 Classifiers are trained to estimate the age (days 1–5 after emergence) of male fall armyworm (*Spodoptera frugiperda*) from laboratory wingbeat recordings and applied to recordings from pheromone traps. The code covers feature extraction, six model families with and without trap-noise augmentation, explanation methods (Grad-CAM, TreeSHAP), lightweight-network variants, two tests of field transfer (a field-matched laboratory test and a signal-to-noise sweep), and a check of the recordings for fixed tones.
 
@@ -18,15 +18,15 @@ notebooks/
   07_snr_sweep.ipynb                    field-matched test at 6, 10, 15 and 20 dB
   08_example_spectrograms_gradcam.ipynb example spectrograms and Grad-CAM overlays
   09_tone_check.ipynb                   high-resolution spectra; check for fixed tones and mains interference
-  10_package_data_for_zenodo.ipynb      builds the data archive (and optionally uploads a Zenodo draft)
-  11_voice_check.ipynb                  screens all recordings for human voices before publication
 analysis/
   lab_field_shift.py                    Cliff's delta and age information per feature; stable feature set
   lab_only_feature_check.py             feature stability under added noise, laboratory clips only
   model_summary.py                      per-model summary (Table 3)
   feature_maps.py                       t-SNE maps and feature distributions by age
   paper_figures.py                      study design, Algorithm 1 and the data figures
-data/README.md                          expected data layout and download
+data/README.md                          expected data layout
+results/features.csv                    acoustic features of every clip used in the paper
+results/README.md                       column descriptions for features.csv
 ```
 
 ## Figures and tables of the paper
@@ -44,11 +44,11 @@ data/README.md                          expected data layout and download
 
 ## Data
 
-The recordings and derived files are archived on Zenodo ([Zenodo DOI]); see [`data/README.md`](data/README.md). The notebooks expect them on Google Drive under `DATA_ROOT` and write all outputs to `OUT`; both paths are set in the first code cell of each notebook.
+The recordings are not included in this repository; they will be released in a separate data publication and are available from the corresponding author on reasonable request. The acoustic features extracted from every clip are provided in [`results/features.csv`](results/features.csv), and the expected layout of the recordings is described in [`data/README.md`](data/README.md). The notebooks expect them on Google Drive under `DATA_ROOT` and write all outputs to `OUT`; both paths are set in the first code cell of each notebook.
 
 ## Requirements
 
-The notebooks were run on Google Colab (Python 3, T4 GPU). Package versions are listed in `requirements.txt`. Notebooks 02–08 need a GPU runtime for the network sections; feature extraction, the classic models and notebooks 09–11 run on CPU (notebook 11 is faster on a GPU).
+The notebooks were run on Google Colab (Python 3, T4 GPU). Package versions are listed in `requirements.txt`. Notebooks 02–08 need a GPU runtime for the network sections; feature extraction, the classic models and notebook 09 run on CPU.
 
 ## Reproducing the results
 
@@ -62,12 +62,12 @@ Run in this order. Each long cell writes checkpoints to `OUT` and resumes where 
 6. `python analysis/paper_figures.py --out <OUT> --figs figures`
 7. `python analysis/feature_maps.py --out <OUT> --figs figures`
 
-Clip identifiers follow the row order of `inventory.csv`, and the training/validation split is stored in `step2/split.csv`. Both files are included in the data archive so that the split can be reproduced exactly.
+Clip identifiers follow the row order of `inventory.csv`, and the training/validation split is stored in `step2/split.csv`.
 
 ## Citation
 
-If you use this code, please cite the paper and the archived release (see `CITATION.cff`).
+If you use this code, please cite the paper (see `CITATION.cff`).
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Data: CC BY 4.0 (see the data archive).
+Code: MIT (see `LICENSE`). Extracted features in `results/`: CC BY 4.0.

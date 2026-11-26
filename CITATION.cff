@@ -21,7 +21,5 @@ authors:
     given-names: "Bonam"
     affiliation: "United States International University-Africa"
 version: "1.0.0"
-date-released: "[YYYY-MM-DD]"
-doi: "[Zenodo DOI]"
 license: MIT
-repository-code: "https://github.com/[account]/faw-acoustic-transfer"
+repository-code: "https://github.com/leahmutanu/faw-acoustic-transfer"
